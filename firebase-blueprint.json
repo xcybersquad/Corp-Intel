@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile containing intel access credits",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Email ID or Company Name" },
+        "pin": { "type": "string", "description": "6-digit security PIN" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "scansRemaining": { "type": "integer" },
+        "totalScans": { "type": "integer" }
+      },
+      "required": ["username", "pin", "role", "scansRemaining", "totalScans"]
+    },
+    "Verification": {
+      "title": "Verification OTP",
+      "description": "One-time passcode for company director verification",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" },
+        "otp": { "type": "string" },
+        "phone": { "type": "string" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "otp", "phone", "expiresAt"]
+    },
+    "Scan": {
+      "title": "Search Scan",
+      "description": "Record of a search query performed by a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "query": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "query", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data and analytics"
+    },
+    "/verifications/{id}": {
+      "schema": "Verification",
+      "description": "Temporary OTP records"
+    },
+    "/scans/{scanId}": {
+      "schema": "Scan",
+      "description": "Search history audits"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CorpIntel OSINT",
+  "description": "A high-fidelity corporate reconnaissance tool for gathering registration data, leadership hierarchies, and global OSINT intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI-Powered Search", "Corporate Intelligence"]
+}

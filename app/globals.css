@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+:root {
+  --background: #050505;
+  --foreground: #FFFFFF;
+  --card: #0D0D0F;
+  --accent: #C5A059;
+  --text-dim: rgba(255, 255, 255, 0.45);
+  --border: rgba(255, 255, 255, 0.06);
+  --glass: rgba(255, 255, 255, 0.02);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased tracking-tight selection:bg-[#C5A059]/20 selection:text-[#C5A059];
+  }
+}
+
+/* Sophisticated UI Utilities */
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.subtle-grid {
+  background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.sophisticated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% -20%, rgba(197, 160, 89, 0.05), transparent 70%);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.scan-line-v2 {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.15), transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: scan-v2 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scan-v2 {
+  from { top: 0; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
